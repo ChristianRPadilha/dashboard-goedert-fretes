@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goedert — Análise de Fretes</title>
+  <!-- FAVICON GOEDERT -->
+<link rel="icon" type="image/png" href="favicon-goedert.png">
+<link rel="shortcut icon" type="image/png" href="favicon-goedert.png">
+<link rel="apple-touch-icon" href="favicon-goedert.png">
+
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brandgroup">
+        <div class="brand">Goedert</div>
+        <div class="subtitle">Análise de Fretes <span id="periodo">(carregando...)</span></div>
+      </div>
+
+      <div class="right-actions">
+        <span class="pill" id="dataSource">Fonte: fretes.txt</span>
+        <span class="pill" id="updatedAt"></span>
+        <button id="reloadBtn" class="ghost-btn" title="Atualizar dados">⟲ Atualizar dados</button>
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+      </div>
+    </div>
+
+    <!-- ====== CARDS DE MERCADO ====== -->
+    <div class="cards cards-market">
+      <div class="card">
+        <h4>USD/BRL — Último fechamento</h4>
+        <div class="metric" id="usd-value">—</div>
+        <div class="subtle" id="usd-sub">Carregando…</div>
+      </div>
+
+      <div class="card">
+        <h4>Brent — Último fechamento</h4>
+        <div class="metric" id="brent-value">—</div>
+        <div class="subtle" id="brent-sub">Carregando…</div>
+      </div>
+
+      <div class="card">
+        <h4>PP — Último fechamento</h4>
+        <div class="metric" id="pp-value">—</div>
+        <div class="subtle" id="pp-sub">Carregando…</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <!-- Campo Modal -->
+      <div class="field">
+        <span class="pill">Modal</span>
+        <select id="modalSelect">
+          <option value="">Todos</option>
+          <option value="20'">20'</option>
+          <option value="40'">40'</option>
+          <option value="40' NOR">40' NOR</option>
+        </select>
+      </div>
+
+      <div class="field"><span class="pill">Mês inicial</span><select id="mesIni"></select></div>
+      <div class="field"><span class="pill">Mês final</span><select id="mesFim"></select></div>
+      <button class="clear-btn" id="limpar">✕ Limpar Filtros</button>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h4>FRETE MÉDIO GLOBAL</h4>
+        <div class="metric" id="m-media">—</div>
+        <div class="subtle" id="m-media-sub">—</div>
+      </div>
+      <div class="card">
+        <h4>MÊS MAIS CARO</h4>
+        <div class="metric bad" id="m-max">—</div>
+        <div class="subtle" id="m-max-sub">—</div>
+      </div>
+      <div class="card">
+        <h4>MÊS MAIS BARATO</h4>
+        <div class="metric ok" id="m-min">—</div>
+        <div class="subtle" id="m-min-sub">—</div>
+      </div>
+      <div class="card">
+        <h4>TOTAL DE REGISTROS</h4>
+        <div class="metric" id="m-total">—</div>
+        <div class="subtle">Após aplicação dos filtros</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Evolução Mensal do Preço Médio</h3>
+      <p class="hint">Clique em um ponto no gráfico para ver os detalhes do mês</p>
+      <div id="chart-line"></div>
+    </div>
+
+    <div class="grid-bot">
+      <!-- ESQUERDA: Mês vigente -->
+      <div class="section">
+        <h3>Média do Frete do Mês Vigente</h3>
+        <p class="hint">Último mês disponível no arquivo (independente dos filtros).</p>
+        <div id="chart-current"></div>
+      </div>
+
+      <!-- DIREITA: Média por ano -->
+      <div class="section">
+        <h3>Média Anual do Preço</h3>
+        <p class="hint">Preço médio por ano (considera os filtros selecionados)</p>
+        <div id="chart-year"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

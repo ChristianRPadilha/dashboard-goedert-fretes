@@ -1,0 +1,160 @@
+/* ================= TEMAS ================= */
+html[data-theme="dark"] {
+  --bg: #060e1a;
+  --panel: #0b1929;
+  --panel-2: #0e2138;
+  --border: #1f3b59;
+  --border-glow: rgba(99, 182, 255, 0.25);
+  --text: #e6edf5;
+  --muted: #8ca1bb;
+  --brand: #47b0eb;
+  --brand-2: #2563eb;
+  --grid: #284766;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --radius: 14px;
+  --gap: 14px;
+}
+html[data-theme="light"] {
+  --bg: #f6f9fc;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --border: #e3e8ef;
+  --border-glow: rgba(0,0,0,0.05);
+  --text: #0f172a;
+  --muted: #64748b;
+  --brand: #2563eb;
+  --brand-2: #2563eb;
+  --grid: #e5e7eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 14px;
+  --gap: 14px;
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  transition:background .25s,color .25s;
+}
+.wrap{padding:22px}
+
+/* Topo */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brandgroup{display:flex;flex-direction:column;gap:2px}
+.brand{font-weight:800;font-size:22px}
+.subtitle{font-size:12px;color:var(--muted)}
+.right-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;color:var(--muted)}
+.theme-btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;line-height:1;font-size:16px;box-shadow:0 0 10px var(--border-glow);transition:.15s}
+.theme-btn:hover{transform:scale(1.05)}
+.ghost-btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer}
+.ghost-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:var(--gap) 0}
+.cards-market{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 0 10px var(--border-glow)}
+.card h4{margin:0 0 6px 0;font-size:12px;color:var(--muted);font-weight:600}
+.metric{font-size:28px;font-weight:800;color:var(--brand)}
+.metric.bad{color:var(--danger)}.metric.ok{color:var(--success)}
+.subtle{font-size:12px;color:var(--muted)}
+
+/* Filtros */
+.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr 150px;gap:12px;margin-bottom:12px}
+.field{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 0 6px var(--border-glow)}
+.field:hover{border-color:var(--brand-2);box-shadow:0 0 10px rgba(117,213,255,0.3);background:rgba(255,255,255,0.04)}
+.field select{width:100%;background:transparent;border:none;color:var(--text);font-weight:600;font-size:14px;outline:none;appearance:none;cursor:pointer}
+.field::after{content:"▾";position:absolute;right:14px;font-size:13px;color:var(--muted);pointer-events:none}
+
+/* Botão limpar */
+.clear-btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer;box-shadow:0 0 6px var(--border-glow);font-weight:600}
+.clear-btn:hover{border-color:var(--brand-2);color:var(--brand-2);box-shadow:0 0 10px rgba(117,213,255,0.3)}
+
+/* Seções */
+.section{background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:var(--gap);box-shadow:0 0 14px var(--border-glow)}
+.section h3{margin:0 0 4px 0;font-size:14px;font-weight:700}
+.section .hint{margin:0 0 12px 0;font-size:12px;color:var(--muted)}
+.grid-bot{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+
+/* Indicador do mês vigente */
+#chart-current .main-svg text { font-weight: 800 !important; fill: var(--brand-2) !important; }
+
+/* Campos dark */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #0b1929; color: #e6edf5;
+  border: 1px solid var(--border); border-radius: 10px;
+  caret-color: #e6edf5; outline: none;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #8ca1bb; opacity: 0.9; }
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] input[type="search"]:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(127, 213, 255, 0.18);
+}
+html[data-theme="dark"] select,
+html[data-theme="dark"] option {
+  background-color: #0b1929 !important; color: #e6edf5 !important; font-weight: 600;
+}
+html[data-theme="dark"] option:checked,
+html[data-theme="dark"] option:hover,
+html[data-theme="dark"] option:focus {
+  background-color: #1d3d5c !important; color: #ffffff !important;
+}
+html[data-theme="dark"] input:-webkit-autofill,
+html[data-theme="dark"] input:-webkit-autofill:hover,
+html[data-theme="dark"] input:-webkit-autofill:focus,
+html[data-theme="dark"] textarea:-webkit-autofill,
+html[data-theme="dark"] select:-webkit-autofill {
+  -webkit-text-fill-color: #e6edf5;
+  transition: background-color 9999s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0px 1000px #0b1929 inset;
+  box-shadow: 0 0 0px 1000px #0b1929 inset;
+}
+html[data-theme="dark"] input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(0.7); }
+
+/* Plaquinhas arredondadas */
+.js-plotly-plot .annotation .bg {
+  rx: 10px;
+  ry: 10px;
+}
+
+/* Hover suave */
+@keyframes hoverFadeScale {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.js-plotly-plot .hoverlayer .hovertext {
+  animation: hoverFadeScale 0.18s ease-out;
+}
+.js-plotly-plot .hoverlayer .hovertext .bg {
+  rx: 10px;
+  ry: 10px;
+  stroke-width: 1.2;
+  fill-opacity: 0.96;
+}
+
+/* Responsivo */
+@media (max-width:1100px){
+  .cards{grid-template-columns:1fr 1fr}
+  .cards-market{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr}
+  .grid-bot{grid-template-columns:1fr}
+}
